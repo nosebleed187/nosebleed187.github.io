@@ -11,10 +11,11 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     .sky-example { margin: 8px 0; }
-    .sky-example a { display: block; cursor: zoom-in; border-radius: 16px; }
-    .sky-example img { background: transparent; border-radius: 0; }
+    .sky-example a { display: block; cursor: zoom-in; border-radius: var(--r-img); overflow: hidden; }
+    .cs-figure img { border-radius: var(--r-img); }
+    .sky-example img { background: transparent; }
     .cs-text code { overflow-wrap: anywhere; }
-    .variables { margin: 8px 0; border: 1px solid #e1e6ee; border-radius: 16px; overflow: hidden; }
+    .variables { margin: 8px 0; border: 1px solid #e1e6ee; border-radius: var(--r-img); overflow: hidden; }
     .variables table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.4; color: #2c3746; background: white; }
     .variables caption { text-align: left; background: #eef2f7; font-weight: 500; padding: 12px; }
     .variables th, .variables td { text-align: left; padding: 10px 12px; font-weight: 400; overflow-wrap: anywhere; }

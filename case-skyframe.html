@@ -29,6 +29,9 @@
       .variables th, .variables td { padding: 9px 6px; font-size: 12px; }
       .colors tr > :first-child { width: 27%; }
     }
+    .sky-demo { margin: 8px 0; }
+    .sky-demo video { aspect-ratio: 40 / 27; border-radius: var(--r-img); }
+    .sky-demo figcaption { padding: 0; line-height: 1.4; }
   </style>
 </head>
 <body>
@@ -80,6 +83,13 @@
         </table>
       </div>
       <p>Если я захочу поменять цвет основного текста только в тёмной теме, достаточно заменить одну ссылку в колонке moonlight. Светлая тема останется как была.</p>
+      <figure class="cs-figure sky-demo">
+        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-theme.jpg" aria-label="Смена темы на экране «Копилка»">
+          <source src="images/skyframe-theme.mp4" type="video/mp4">
+          <a href="images/skyframe-theme.mp4">Открыть видео</a>
+        </video>
+        <figcaption>Смена темы на экране «Копилка»</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -104,6 +114,13 @@
         <a href="images/skyframe-type.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Четыре стиля заголовков Skyframe"><img src="images/skyframe-type.png" width="1032" height="460" alt="Четыре размера заголовков на примере банковского приложения" loading="lazy" decoding="async"></a>
       </figure>
       <p>Для заголовков и обычного текста я завёл отдельные переменные шрифта — <code>font/display</code> и <code>font/text</code>. Сейчас в обеих стоит Onest. Если решу попробовать другой шрифт в заголовках, поменяю только display. Все четыре заголовка обновятся вместе, основной текст останется в Onest.</p>
+      <figure class="cs-figure sky-demo">
+        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-typography.jpg" aria-label="Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.">
+          <source src="images/skyframe-typography.mp4" type="video/mp4">
+          <a href="images/skyframe-typography.mp4">Открыть видео</a>
+        </video>
+        <figcaption>Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.</figcaption>
+      </figure>
       <p>Размер и высоту строки тоже разделил. Например, у <code>subheadline</code> и <code>footnote</code> один размер — 14 пикселей. Оба стиля ссылаются на <code>font-size/250</code>. А вот высота строки у подзаголовка 20 пикселей, у сноски — 16. Для сноски я завёл отдельную переменную <code>line-height/compact/250</code>, чтобы сделать подпись плотнее и не задеть остальные стили.</p>
     </div>
   </section>
@@ -123,7 +140,21 @@
         </table>
       </div>
       <p>Переключаю platform с Android на Apple, и ширина фрейма меняется с 360 до 375 пикселей. Минимальная высота вырастает с 640 до 812. Если контента больше, экран может быть длиннее.</p>
+      <figure class="cs-figure sky-demo">
+        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-platform.jpg" aria-label="Размеры мобильного фрейма для Android, Apple и Web">
+          <source src="images/skyframe-platform.mp4" type="video/mp4">
+          <a href="images/skyframe-platform.mp4">Открыть видео</a>
+        </video>
+        <figcaption>Размеры мобильного фрейма для Android, Apple и Web</figcaption>
+      </figure>
       <p>А если мне нужен планшет, переключаю device. Вместе с размером фрейма меняются поля, расстояния между колонками и сама сетка. На телефоне у меня 4 колонки, на вертикальном планшете — 8, на горизонтальном и на компьютере — 12.</p>
+      <figure class="cs-figure sky-demo">
+        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-device.jpg" aria-label="Как меняются колонки, поля и отступы на разных устройствах">
+          <source src="images/skyframe-device.mp4" type="video/mp4">
+          <a href="images/skyframe-device.mp4">Открыть видео</a>
+        </video>
+        <figcaption>Как меняются колонки, поля и отступы на разных устройствах</figcaption>
+      </figure>
       <figure class="cs-figure sky-example">
         <a href="images/skyframe-grid.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Сетки для телефона, планшета в двух ориентациях и компьютера"><img src="images/skyframe-grid.png" width="1568" height="1424" alt="Сетки для телефона, планшета в двух ориентациях и компьютера" loading="lazy" decoding="async"></a>
       </figure>
@@ -133,5 +164,24 @@
 
   <footer class="footer">© made PB x SE, 2026</footer>
 </main>
+<script>
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target;
+        if (entry.intersectionRatio >= 0.35) {
+          video.play().catch(() => {});
+        } else if (!document.fullscreenElement) {
+          video.pause();
+          if (video.readyState > 0) video.currentTime = 0;
+        }
+      }
+    }, { threshold: [0, 0.35] });
+    document.querySelectorAll('.sky-demo video').forEach(video => {
+      video.muted = true;
+      observer.observe(video);
+    });
+  }
+</script>
 </body>
 </html>

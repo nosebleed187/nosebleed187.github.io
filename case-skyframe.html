@@ -30,7 +30,7 @@
       .colors tr > :first-child { width: 27%; }
     }
     .sky-demo { margin: 8px 0; }
-    .sky-demo video { aspect-ratio: 40 / 27; border-radius: var(--r-img); }
+    .sky-demo video { cursor: pointer; aspect-ratio: 40 / 27; border-radius: var(--r-img); }
     .sky-demo figcaption { padding: 0; line-height: 1.4; }
   </style>
 </head>
@@ -84,7 +84,7 @@
       </div>
       <p>Если я захочу поменять цвет основного текста только в тёмной теме, достаточно заменить одну ссылку в колонке moonlight. Светлая тема останется как была.</p>
       <figure class="cs-figure sky-demo">
-        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-theme.jpg" aria-label="Смена темы на экране «Копилка»">
+        <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-theme.jpg" aria-label="Смена темы на экране «Копилка»">
           <source src="images/skyframe-theme.mp4" type="video/mp4">
           <a href="images/skyframe-theme.mp4">Открыть видео</a>
         </video>
@@ -115,7 +115,7 @@
       </figure>
       <p>Для заголовков и обычного текста я завёл отдельные переменные шрифта — <code>font/display</code> и <code>font/text</code>. Сейчас в обеих стоит Onest. Если решу попробовать другой шрифт в заголовках, поменяю только display. Все четыре заголовка обновятся вместе, основной текст останется в Onest.</p>
       <figure class="cs-figure sky-demo">
-        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-typography.jpg" aria-label="Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.">
+        <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-typography.jpg" aria-label="Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.">
           <source src="images/skyframe-typography.mp4" type="video/mp4">
           <a href="images/skyframe-typography.mp4">Открыть видео</a>
         </video>
@@ -141,7 +141,7 @@
       </div>
       <p>Переключаю platform с Android на Apple, и ширина фрейма меняется с 360 до 375 пикселей. Минимальная высота вырастает с 640 до 812. Если контента больше, экран может быть длиннее.</p>
       <figure class="cs-figure sky-demo">
-        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-platform.jpg" aria-label="Размеры мобильного фрейма для Android, Apple и Web">
+        <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-platform.jpg" aria-label="Размеры мобильного фрейма для Android, Apple и Web">
           <source src="images/skyframe-platform.mp4" type="video/mp4">
           <a href="images/skyframe-platform.mp4">Открыть видео</a>
         </video>
@@ -149,7 +149,7 @@
       </figure>
       <p>А если мне нужен планшет, переключаю device. Вместе с размером фрейма меняются поля, расстояния между колонками и сама сетка. На телефоне у меня 4 колонки, на вертикальном планшете — 8, на горизонтальном и на компьютере — 12.</p>
       <figure class="cs-figure sky-demo">
-        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-device.jpg" aria-label="Как меняются колонки, поля и отступы на разных устройствах">
+        <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-device.jpg" aria-label="Как меняются колонки, поля и отступы на разных устройствах">
           <source src="images/skyframe-device.mp4" type="video/mp4">
           <a href="images/skyframe-device.mp4">Открыть видео</a>
         </video>
@@ -168,7 +168,7 @@
       <p>Пока собираю Skyframe, записываю решения в Markdown. В <code>variables.md</code> описал, как называю переменные и чем отличаются цвета из палитры от цветов для текста и фона.</p>
       <p>Для компонентов я завёл каталог и подготовил шаблон. У каждого компонента будет свой файл. Там опишу, когда его использовать, какие у него есть состояния и к каким переменным он привязан.</p>
       <figure class="cs-figure sky-demo">
-        <video autoplay muted loop playsinline controls preload="none" width="1280" height="864" poster="images/skyframe-github.jpg" aria-label="Документация Skyframe на GitHub — переменные, каталог и шаблон компонента">
+        <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-github.jpg" aria-label="Документация Skyframe на GitHub — переменные, каталог и шаблон компонента">
           <source src="images/skyframe-github.mp4" type="video/mp4">
           <a href="images/skyframe-github.mp4">Открыть видео</a>
         </video>
@@ -180,10 +180,32 @@
   <footer class="footer">© made PB x SE, 2026</footer>
 </main>
 <script>
+  const demos = document.querySelectorAll('.sky-demo video');
+  const pausedByUser = new WeakSet();
+  demos.forEach(video => {
+    video.muted = true;
+    function toggle() {
+      if (video.paused) {
+        pausedByUser.delete(video);
+        video.play().catch(() => {});
+      } else {
+        pausedByUser.add(video);
+        video.pause();
+      }
+    }
+    video.addEventListener('click', toggle);
+    video.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) toggle();
+      }
+    });
+  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const video = entry.target;
+        if (pausedByUser.has(video)) continue;
         if (entry.intersectionRatio >= 0.35) {
           video.play().catch(() => {});
         } else if (!document.fullscreenElement) {
@@ -192,10 +214,7 @@
         }
       }
     }, { threshold: [0, 0.35] });
-    document.querySelectorAll('.sky-demo video').forEach(video => {
-      video.muted = true;
-      observer.observe(video);
-    });
+    demos.forEach(video => observer.observe(video));
   }
 </script>
 </body>

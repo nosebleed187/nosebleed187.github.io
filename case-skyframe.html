@@ -13,8 +13,21 @@
     .sky-example { margin: 8px 0; }
     .sky-example a { display: block; cursor: zoom-in; border-radius: 16px; }
     .sky-example img { background: transparent; border-radius: 0; }
-    .sky-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 3vw, 16px); }
-    .sky-example figcaption { padding: 0; color: var(--muted); }
+    .cs-text code { overflow-wrap: anywhere; }
+    .variables { margin: 8px 0; border: 1px solid #e1e6ee; border-radius: 16px; overflow: hidden; }
+    .variables table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.4; color: #2c3746; background: white; }
+    .variables caption { text-align: left; background: #eef2f7; font-weight: 500; padding: 12px; }
+    .variables th, .variables td { text-align: left; padding: 10px 12px; font-weight: 400; overflow-wrap: anywhere; }
+    .variables thead th { color: #5b687a; background: #f7f9fc; font-weight: 500; }
+    .variables tbody tr { border-top: 1px solid #e8ecf2; }
+    .colors { table-layout: fixed; }
+    .colors tr > :first-child { width: 24%; }
+    .colors tbody td:last-child { background: #1b2532; color: #eef2f7; }
+    .swatch { display: block; width: 22px; height: 22px; margin-bottom: 5px; border-radius: 6px; box-shadow: inset 0 0 0 1px #0001; }
+    @media (max-width: 520px) {
+      .variables th, .variables td { padding: 9px 6px; font-size: 12px; }
+      .colors tr > :first-child { width: 27%; }
+    }
   </style>
 </head>
 <body>
@@ -35,46 +48,85 @@
   </figure>
 
   <section class="cs-block cs-block--after-img">
-    <h2>с чего начал</h2>
+    <h2>как устроены Variables в Skyframe</h2>
     <div class="cs-text">
-      <p>Skyframe — моя дизайн-система. Пока собираю самое простое, из чего потом буду делать кнопки, поля и целые экраны. Это и есть примитивы.</p>
-      <p>Начал с цветов. В Figma собрал их в одну палитру и назвал её Atlas. Например, синий разложил по оттенкам от почти белого до тёмно-синего. Чем больше номер, тем темнее оттенок.</p>
-      <figure class="cs-figure sky-example">
-        <a href="images/skyframe-palette.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Синий в палитре Atlas от 50 до 950"><img src="images/skyframe-palette.png" width="1200" height="304" alt="Синий в палитре Atlas от 50 до 950" loading="lazy" decoding="async"></a>
-      </figure>
-      <p>Стили текста показал на примере банковского приложения. Сумму «38 420 ₽» сделал крупной, а время операции — мелким. Для таких случаев сохранил готовые стили текста, чтобы каждый раз заново не подбирать размер и расстояние между строками.</p>
-      <figure class="cs-figure sky-example">
-        <a href="images/skyframe-type.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Четыре размера заголовков на примере банковского приложения"><img src="images/skyframe-type.png" width="1032" height="460" alt="Четыре размера заголовков на примере банковского приложения" loading="lazy" decoding="async"></a>
-      </figure>
+      <p>В Skyframe я завёл три коллекции переменных. В <b>theme</b> лежат цвета, в <b>device</b> — типографика, отступы, скругления и сетка. В <b>platform</b> я задал размеры макетов для Android, Apple и Web.</p>
+      <p>Разделил их, чтобы можно было менять что-то одно. Например, переключить макет с Android на Apple и остаться в тёмной теме.</p>
     </div>
   </section>
 
   <section class="cs-block">
-    <h2>как работают variables</h2>
+    <h2>палитра и темы</h2>
     <div class="cs-text">
-      <p>Допустим, я нарисовал экран перевода и хочу посмотреть, как он будет выглядеть в тёмной теме. Можно вручную перекрасить фон, текст и иконки. А если таких экранов уже двадцать?</p>
-      <p>Тут и пригодились переменные. В Figma они называются Variables. Переменная — это значение, которому я дал имя. Например, для основного текста у меня есть <code>content/primary</code>. В светлой теме она берёт из палитры тёмно-серый цвет, а в тёмной — почти белый.</p>
-      <p>Привязываю к этой переменной сумму и имя получателя. Теперь переключаю тему у экрана, и обе надписи меняют цвет. Если захочу сделать основной текст чуть светлее, достаточно поменять цвет в одном месте.</p>
+      <p>Сначала я собрал палитру Atlas. У каждого цвета есть шкала оттенков. Вот как она выглядит у синего. Сверху указал номер оттенка, под ним — насыщенность и светлоту.</p>
       <figure class="cs-figure sky-example">
-        <div class="sky-pair">
-          <a href="images/skyframe-light.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Переводы в светлой теме"><img src="images/skyframe-light.png" width="390" height="844" alt="Переводы в светлой теме" loading="lazy" decoding="async"></a>
-          <a href="images/skyframe-dark.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Переводы в тёмной теме"><img src="images/skyframe-dark.png" width="390" height="844" alt="Переводы в тёмной теме" loading="lazy" decoding="async"></a>
-        </div>
-        <figcaption>Один и тот же экран в светлой и тёмной темах</figcaption>
+        <a href="images/skyframe-palette.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Синий в палитре Atlas от 50 до 950"><img src="images/skyframe-palette.png" width="1200" height="304" alt="Синий в палитре Atlas от 50 до 950" loading="lazy" decoding="async"></a>
       </figure>
+      <p>Когда я рисую заголовок, мне удобнее выбрать «основной текст», чем вспоминать, какой там нужен серый. Поэтому поверх палитры я завёл переменные по назначению. Для текста и иконок это группа <code>content</code>, для фона — <code>background</code>.</p>
+      <p>У каждой переменной в <code>content</code> две ссылки на палитру. Например, <code>content/primary</code> в светлой теме берёт оттенок gunmetal/800, а в тёмной — gunmetal/100. В Figma такие ссылки называются алиасами.</p>
+      <div class="variables">
+        <table class="colors">
+          <caption>theme / content</caption>
+          <thead><tr><th scope="col">Имя</th><th scope="col">daylight</th><th scope="col">moonlight</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">primary</th><td><span class="swatch" style="background:#2c3746"></span>gunmetal/<wbr>800</td><td><span class="swatch" style="background:#eef2f7"></span>gunmetal/<wbr>100</td></tr>
+          <tr><th scope="row">secondary</th><td><span class="swatch" style="background:#5b687a"></span>gunmetal/<wbr>600</td><td><span class="swatch" style="background:#c5ceda"></span>gunmetal/<wbr>300</td></tr>
+          <tr><th scope="row">brand</th><td><span class="swatch" style="background:#2056df"></span>brand-<wbr>blue-<wbr>velvet/<wbr>600</td><td><span class="swatch" style="background:#4979f3"></span>brand-<wbr>blue-<wbr>velvet/<wbr>500</td></tr>
+          <tr><th scope="row">accent</th><td><span class="swatch" style="background:#f0740f"></span>deep-<wbr>terracotta/<wbr>600</td><td><span class="swatch" style="background:#f99543"></span>deep-<wbr>terracotta/<wbr>500</td></tr>
+          <tr><th scope="row">positive</th><td><span class="swatch" style="background:#188146"></span>belgium-<wbr>mint/<wbr>800</td><td><span class="swatch" style="background:#87edb3"></span>belgium-<wbr>mint/<wbr>400</td></tr>
+          <tr><th scope="row">negative</th><td><span class="swatch" style="background:#b1251b"></span>deep-<wbr>carmine/<wbr>700</td><td><span class="swatch" style="background:#ffa9a3"></span>deep-<wbr>carmine/<wbr>300</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Если я захочу поменять цвет основного текста только в тёмной теме, достаточно заменить одну ссылку в колонке moonlight. Светлая тема останется как была.</p>
+    </div>
+  </section>
+
+  <section class="cs-block">
+    <h2>типографика</h2>
+    <div class="cs-text">
+      <p>У меня 14 текстовых стилей. В каждом к переменным привязаны название шрифта, его насыщенность, размер и высота строки. Покажу на самом крупном заголовке — <code>title/large title</code>.</p>
+      <div class="variables">
+        <table>
+          <caption>device / typography</caption>
+          <thead><tr><th scope="col">Переменная</th><th scope="col">Значение</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">font/display</th><td>Onest</td></tr>
+          <tr><th scope="row">font-weight/display/medium</th><td>500</td></tr>
+          <tr><th scope="row">font-size/550</th><td>32 px</td></tr>
+          <tr><th scope="row">line-height/text/550</th><td>40 px</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Получается Onest Medium, 32 пикселя с высотой строки 40. Межбуквенный интервал у заголовков я оставил в самом стиле — минус 2%.</p>
+      <figure class="cs-figure sky-example">
+        <a href="images/skyframe-type.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Четыре стиля заголовков Skyframe"><img src="images/skyframe-type.png" width="1032" height="460" alt="Четыре размера заголовков на примере банковского приложения" loading="lazy" decoding="async"></a>
+      </figure>
+      <p>Для заголовков и обычного текста я завёл отдельные переменные шрифта — <code>font/display</code> и <code>font/text</code>. Сейчас в обеих стоит Onest. Если решу попробовать другой шрифт в заголовках, поменяю только display. Все четыре заголовка обновятся вместе, основной текст останется в Onest.</p>
+      <p>Размер и высоту строки тоже разделил. Например, у <code>subheadline</code> и <code>footnote</code> один размер — 14 пикселей. Оба стиля ссылаются на <code>font-size/250</code>. А вот высота строки у подзаголовка 20 пикселей, у сноски — 16. Для сноски я завёл отдельную переменную <code>line-height/compact/250</code>, чтобы сделать подпись плотнее и не задеть остальные стили.</p>
     </div>
   </section>
 
   <section class="cs-block">
     <h2>как меняю платформу</h2>
     <div class="cs-text">
-      <p>Переменные я разделил на три группы. <b>Theme</b> отвечает за светлую и тёмную тему. В <b>Device</b> выбираю телефон, планшет или компьютер. В <b>Platform</b> — Android, Apple или Web.</p>
-      <p>Возьмём тот же экран перевода. Оставляю в Device телефон и меняю в Platform Android на Apple. Ширина макета меняется с 360 до 375 пикселей, а минимальная высота — с 640 до 812. Это размеры, которые я выбрал для своих макетов.</p>
-      <p>Если хочу посмотреть этот экран на планшете, меняю Device. Заодно меняется сетка, по которой я расставляю элементы. На телефоне у меня 4 колонки, на планшете в вертикальном положении — 8, а в горизонтальном — 12.</p>
+      <p>В коллекции device я выбираю, под какой экран рисую. Для телефона это режим mobile. В нём ширина и минимальная высота фрейма ссылаются на две переменные из platform. Вот какие значения я для них задал.</p>
+      <div class="variables">
+        <table>
+          <caption>platform / size-class / mobile</caption>
+          <thead><tr><th scope="col">Имя</th><th scope="col">android</th><th scope="col">apple</th><th scope="col">web</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">width</th><td>360</td><td>375</td><td>360</td></tr>
+          <tr><th scope="row">min-height</th><td>640</td><td>812</td><td>810</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Переключаю platform с Android на Apple, и ширина фрейма меняется с 360 до 375 пикселей. Минимальная высота вырастает с 640 до 812. Если контента больше, экран может быть длиннее.</p>
+      <p>А если мне нужен планшет, переключаю device. Вместе с размером фрейма меняются поля, расстояния между колонками и сама сетка. На телефоне у меня 4 колонки, на вертикальном планшете — 8, на горизонтальном и на компьютере — 12.</p>
       <figure class="cs-figure sky-example">
         <a href="images/skyframe-grid.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Сетки для телефона, планшета в двух ориентациях и компьютера"><img src="images/skyframe-grid.png" width="1568" height="1424" alt="Сетки для телефона, планшета в двух ориентациях и компьютера" loading="lazy" decoding="async"></a>
       </figure>
-      <p>Автоматически меняется только то, что я привязал к переменным. Как будут выглядеть сами кнопки и поля на разных платформах, ещё предстоит продумать.</p>
+      <p>Пока я настроил это для размеров и сетки. Как будут выглядеть кнопки и поля на разных платформах, ещё предстоит продумать.</p>
     </div>
   </section>
 

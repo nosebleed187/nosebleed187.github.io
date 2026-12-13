@@ -64,22 +64,22 @@
   </figure>
 
   <section class="cs-block cs-block--after-img">
-    <h2>как устроены Variables в Skyframe</h2>
+    <h2>переменные в Figma</h2>
     <div class="cs-text">
-      <p>В Skyframe я завёл три коллекции переменных. В <b>theme</b> лежат цвета, в <b>device</b> — типографика, отступы, скругления и сетка. В <b>platform</b> я задал размеры макетов для Android, Apple и Web.</p>
-      <p>Разделил их, чтобы можно было менять что-то одно. Например, переключить макет с Android на Apple и остаться в тёмной теме.</p>
+      <p>В Figma три коллекции переменных. <b>theme</b> задаёт цвета, <b>device</b> — типографику, отступы, скругления и сетку, <b>platform</b> — размеры фреймов для Android, Apple и Web.</p>
+      <p>Тему, устройство и платформу можно переключать независимо.</p>
     </div>
   </section>
 
   <section class="cs-block">
     <h2>палитра и темы</h2>
     <div class="cs-text">
-      <p>Сначала я собрал палитру Atlas. У каждого цвета есть шкала оттенков. Вот как она выглядит у синего. Сверху указал номер оттенка, под ним — насыщенность и светлоту.</p>
+      <p>В палитре Atlas у каждого цвета своя шкала оттенков. Для синего она включает 11 ступеней от 50 до 950.</p>
       <figure class="cs-figure sky-example">
         <a href="images/skyframe-palette.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Синий в палитре Atlas от 50 до 950"><img src="images/skyframe-palette.png" width="1200" height="304" alt="Синий в палитре Atlas от 50 до 950" loading="lazy" decoding="async"></a>
       </figure>
-      <p>Когда я рисую заголовок, мне удобнее выбрать «основной текст», чем вспоминать, какой там нужен серый. Поэтому поверх палитры я завёл переменные по назначению. Для текста и иконок это группа <code>content</code>, для фона — <code>background</code>.</p>
-      <p>У каждой переменной в <code>content</code> две ссылки на палитру. Например, <code>content/primary</code> в светлой теме берёт оттенок gunmetal/800, а в тёмной — gunmetal/100. В Figma такие ссылки называются алиасами.</p>
+      <p>Цвета текста и иконок собраны в группе <code>content</code>, фона — в <code>background</code>.</p>
+      <p>Для каждой темы переменная ссылается на свой оттенок из Atlas. Такие ссылки в Figma называются алиасами.</p>
       <div class="variables">
         <table class="colors">
           <caption>theme / content</caption>
@@ -94,7 +94,6 @@
           </tbody>
         </table>
       </div>
-      <p>Если я захочу поменять цвет основного текста только в тёмной теме, достаточно заменить одну ссылку в колонке moonlight. Светлая тема останется как была.</p>
       <figure class="cs-figure sky-demo">
         <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-theme.jpg" aria-label="Смена темы на экране «Копилка»">
           <source src="images/skyframe-theme.mp4" type="video/mp4">
@@ -108,8 +107,8 @@
   <section class="cs-block">
     <h2>типографика</h2>
     <div class="cs-text">
-      <p>У меня 19 текстовых стилей. Пять из них я выделил для чисел. В каждом к переменным привязаны название шрифта, его насыщенность, размер и высота строки.</p>
-      <p>Размер шрифта и высоту строки я считаю в шагах по 4 пикселя. Например, у самого крупного заголовка <code>title/large title</code> в таблице стоит 8 / 10. Это 8 шагов на размер шрифта и 10 на высоту строки.</p>
+      <p>В Skyframe 19 текстовых стилей. Семейство шрифта, насыщенность, кегль и высота строки связаны с переменными.</p>
+      <p>Кегль и высота строки используют общую шкалу <code>size-unit</code> с шагом 4 px. У <code>title/large title</code> это 8 и 10 шагов соответственно.</p>
       <div class="variables">
         <table>
           <caption>device / typography</caption>
@@ -122,11 +121,10 @@
           </tbody>
         </table>
       </div>
-      <p>Оба значения подтягиваются из <code>size-unit</code>. Получается Onest Medium, 32 пикселя с высотой строки 40. Межбуквенный интервал у заголовков я оставил в самом стиле — минус 2%.</p>
       <figure class="cs-figure sky-example">
         <a href="images/skyframe-type.png?v=units4" target="_blank" rel="noopener" aria-label="Открыть крупнее — Четыре стиля заголовков Skyframe"><img src="images/skyframe-type.png?v=units4" width="1032" height="460" alt="Размеры заголовков в шагах и пикселях — от 8 / 10 до 5 / 6" loading="lazy" decoding="async"></a>
       </figure>
-      <p>Для заголовков и обычного текста я завёл отдельные переменные шрифта — <code>font/display</code> и <code>font/text</code>. Сейчас в обеих стоит Onest. Если решу попробовать другой шрифт в заголовках, поменяю только display. Все четыре заголовка обновятся вместе, основной текст останется в Onest.</p>
+      <p>За шрифт заголовков отвечает <code>font/display</code>, за основной текст — <code>font/text</code>. Оба используют Onest и настраиваются независимо.</p>
       <figure class="cs-figure sky-demo">
         <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-typography.jpg?v=units4" aria-label="Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.">
           <source src="images/skyframe-typography.mp4?v=units4" type="video/mp4">
@@ -134,14 +132,14 @@
         </video>
         <figcaption>Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.</figcaption>
       </figure>
-      <p>Для 14 и 18 пикселей добавил полушаги — 3½ и 4½. У <code>subheadline</code> и <code>footnote</code> один размер — 14 пикселей. Оба стиля ссылаются на <code>font-size/3½</code>. Высоту строки задаю отдельно. У подзаголовка это <code>line-height/text/5</code> (20 px), у сноски — <code>line-height/compact/4</code> (16 px). Так я могу сделать сноску плотнее и не менять подзаголовок.</p>
+      <p>Полушаги дают кегли 14 и 18 px. Например, <code>subheadline</code> и <code>footnote</code> используют один кегль <code>font-size/3½</code> (14 px). Высота строки у подзаголовка — 20 px, у сноски — 16 px.</p>
     </div>
   </section>
 
   <section class="cs-block">
-    <h2>отдельные стили для чисел</h2>
+    <h2>стили для чисел</h2>
     <div class="cs-text">
-      <p>Раньше для суммы перевода я брал стиль заголовка. Но если поменять шрифт заголовков, заодно поменяется и сумма. Поэтому я вынес числа в отдельную группу <code>numeric</code>.</p>
+      <p>В группе <code>numeric</code> пять стилей для баланса, сумм операций, процентов и курсов валют. У них собственные переменные шрифта, насыщенности и трекинга.</p>
       <dl class="sky-numbers">
         <div><dt>numeric/large</dt><dd style="--sz:40px;--lh:48px;--w:500">84 350 ₽</dd></div>
         <div><dt>numeric/title</dt><dd style="--sz:32px;--lh:40px;--w:500">38 420 ₽</dd></div>
@@ -149,8 +147,7 @@
         <div><dt>numeric/body</dt><dd style="--sz:18px;--lh:24px;--w:400">−1 490 ₽</dd></div>
         <div><dt>numeric/small</dt><dd style="--sz:14px;--lh:20px;--w:400">+12,5 %</dd></div>
       </dl>
-      <p>Шрифт, насыщенность и расстояние между цифрами теперь могу менять отдельно. Размер и высоту строки беру из той же шкалы с шагом 4 пикселя.</p>
-      <p>У Onest единица заметно уже восьмёрки. В списке операций из-за этого разряды съезжают. В примере справа я включил табличные цифры — теперь каждая занимает одинаковую ширину.</p>
+      <p>Табличные цифры в Onest занимают одинаковую ширину. В списке сумм разряды остаются на одной вертикали.</p>
       <dl class="sky-comparison">
         <div><dt>Обычные</dt><dd><span>11 111,11 ₽</span><br><span>88 888,88 ₽</span></dd></div>
         <div><dt>Табличные</dt><dd><span>11 111,11 ₽</span><br><span>88 888,88 ₽</span></dd></div>
@@ -159,9 +156,9 @@
   </section>
 
   <section class="cs-block">
-    <h2>как меняю платформу</h2>
+    <h2>платформы и сетка</h2>
     <div class="cs-text">
-      <p>В коллекции device я выбираю, под какой экран рисую. Для телефона это режим mobile. В нём ширина и минимальная высота фрейма ссылаются на две переменные из platform. Вот какие значения я для них задал.</p>
+      <p>В режиме <code>mobile</code> ширина и минимальная высота фрейма зависят от выбранной платформы. Значения в таблице указаны в пикселях.</p>
       <div class="variables">
         <table>
           <caption>platform / size-class / mobile</caption>
@@ -172,7 +169,6 @@
           </tbody>
         </table>
       </div>
-      <p>Переключаю platform с Android на Apple, и ширина фрейма меняется с 360 до 375 пикселей. Минимальная высота вырастает с 640 до 812. Если контента больше, экран может быть длиннее.</p>
       <figure class="cs-figure sky-demo">
         <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-platform.jpg" aria-label="Размеры мобильного фрейма для Android, Apple и Web">
           <source src="images/skyframe-platform.mp4" type="video/mp4">
@@ -180,7 +176,7 @@
         </video>
         <figcaption>Размеры мобильного фрейма для Android, Apple и Web</figcaption>
       </figure>
-      <p>А если мне нужен планшет, переключаю device. Вместе с размером фрейма меняются поля, расстояния между колонками и сама сетка. На телефоне у меня 4 колонки, на вертикальном планшете — 8, на горизонтальном и на компьютере — 12.</p>
+      <p>Режим <code>device</code> задаёт поля, ширину промежутков и число колонок. На телефоне их 4, на планшете в портретной ориентации — 8, в альбомной и на компьютере — 12.</p>
       <figure class="cs-figure sky-demo">
         <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-device.jpg" aria-label="Как меняются колонки, поля и отступы на разных устройствах">
           <source src="images/skyframe-device.mp4" type="video/mp4">
@@ -191,15 +187,14 @@
       <figure class="cs-figure sky-example">
         <a href="images/skyframe-grid.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Сетки для телефона, планшета в двух ориентациях и компьютера"><img src="images/skyframe-grid.png" width="1568" height="1424" alt="Сетки для телефона, планшета в двух ориентациях и компьютера" loading="lazy" decoding="async"></a>
       </figure>
-      <p>Пока я настроил это для размеров и сетки. Как будут выглядеть кнопки и поля на разных платформах, ещё предстоит продумать.</p>
     </div>
   </section>
 
   <section class="cs-block">
-    <h2>как храню документацию на GitHub</h2>
+    <h2>документация на GitHub</h2>
     <div class="cs-text">
-      <p>Пока собираю Skyframe, записываю решения в Markdown. В <code>variables.md</code> описал, как называю переменные и чем отличаются цвета из палитры от цветов для текста и фона.</p>
-      <p>Для компонентов я завёл каталог и подготовил шаблон. У каждого компонента будет свой файл. Там опишу, когда его использовать, какие у него есть состояния и к каким переменным он привязан.</p>
+      <p>В <code>variables.md</code> описаны правила именования и связи между примитивами, семантическими переменными и переменными компонентов.</p>
+      <p>Для компонентов подготовлены каталог и шаблон Markdown с разделами о назначении, состояниях и привязках к переменным.</p>
       <figure class="cs-figure sky-demo">
         <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-github.jpg" aria-label="Документация Skyframe на GitHub — переменные, каталог и шаблон компонента">
           <source src="images/skyframe-github.mp4" type="video/mp4">

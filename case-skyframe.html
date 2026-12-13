@@ -32,6 +32,18 @@
     .sky-demo { margin: 8px 0; }
     .sky-demo video { cursor: pointer; aspect-ratio: 40 / 27; border-radius: var(--r-img); }
     .sky-demo figcaption { padding: 0; line-height: 1.4; }
+    .sky-numbers { margin: 4px 0; padding: 8px 20px; border-radius: var(--r-img); background: #f7f9fc; color: #1b2532; }
+    .sky-numbers div { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; padding: 16px 0; }
+    .sky-numbers div + div { border-top: 1px solid #e1e6ee; }
+    .sky-numbers dt { color: #5b687a; font-size: 13px; }
+    .sky-numbers dd { margin: 0 0 0 auto; font: var(--w) var(--sz)/var(--lh) Onest, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+    .sky-comparison { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .sky-comparison div { padding: 16px 4px; background: #f7f9fc; border-radius: var(--r-img); text-align: center; }
+    .sky-comparison dt { color: #5b687a; font-size: 13px; margin-bottom: 6px; }
+    .sky-comparison dd { width: fit-content; margin: auto; font: 500 clamp(16px, 5vw, 24px)/1.5 Onest, sans-serif; text-align: right; letter-spacing: 0; }
+    .sky-comparison div:first-child dd { font-variant-numeric: proportional-nums; }
+    .sky-comparison div:last-child dd { font-variant-numeric: tabular-nums; }
+    @media (max-width: 420px) { .sky-numbers { padding-inline: 12px; } }
   </style>
 </head>
 <body>
@@ -96,7 +108,7 @@
   <section class="cs-block">
     <h2>типографика</h2>
     <div class="cs-text">
-      <p>У меня 14 текстовых стилей. В каждом к переменным привязаны название шрифта, его насыщенность, размер и высота строки.</p>
+      <p>У меня 19 текстовых стилей. Пять из них я выделил для чисел. В каждом к переменным привязаны название шрифта, его насыщенность, размер и высота строки.</p>
       <p>Размер шрифта и высоту строки я считаю в шагах по 4 пикселя. Например, у самого крупного заголовка <code>title/large title</code> в таблице стоит 8 / 10. Это 8 шагов на размер шрифта и 10 на высоту строки.</p>
       <div class="variables">
         <table>
@@ -123,6 +135,26 @@
         <figcaption>Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.</figcaption>
       </figure>
       <p>Для 14 и 18 пикселей добавил полушаги — 3½ и 4½. У <code>subheadline</code> и <code>footnote</code> один размер — 14 пикселей. Оба стиля ссылаются на <code>font-size/3½</code>. Высоту строки задаю отдельно. У подзаголовка это <code>line-height/text/5</code> (20 px), у сноски — <code>line-height/compact/4</code> (16 px). Так я могу сделать сноску плотнее и не менять подзаголовок.</p>
+    </div>
+  </section>
+
+  <section class="cs-block">
+    <h2>отдельные стили для чисел</h2>
+    <div class="cs-text">
+      <p>Раньше для суммы перевода я брал стиль заголовка. Но если поменять шрифт заголовков, заодно поменяется и сумма. Поэтому я вынес числа в отдельную группу <code>numeric</code>.</p>
+      <dl class="sky-numbers">
+        <div><dt>numeric/large</dt><dd style="--sz:40px;--lh:48px;--w:500">84 350 ₽</dd></div>
+        <div><dt>numeric/title</dt><dd style="--sz:32px;--lh:40px;--w:500">38 420 ₽</dd></div>
+        <div><dt>numeric/primary</dt><dd style="--sz:20px;--lh:24px;--w:500">84 000,50 ₽</dd></div>
+        <div><dt>numeric/body</dt><dd style="--sz:18px;--lh:24px;--w:400">−1 490 ₽</dd></div>
+        <div><dt>numeric/small</dt><dd style="--sz:14px;--lh:20px;--w:400">+12,5 %</dd></div>
+      </dl>
+      <p>Шрифт, насыщенность и расстояние между цифрами теперь могу менять отдельно. Размер и высоту строки беру из той же шкалы с шагом 4 пикселя.</p>
+      <p>У Onest единица заметно уже восьмёрки. В списке операций из-за этого разряды съезжают. В примере справа я включил табличные цифры — теперь каждая занимает одинаковую ширину.</p>
+      <dl class="sky-comparison">
+        <div><dt>Обычные</dt><dd><span>11 111,11 ₽</span><br><span>88 888,88 ₽</span></dd></div>
+        <div><dt>Табличные</dt><dd><span>11 111,11 ₽</span><br><span>88 888,88 ₽</span></dd></div>
+      </dl>
     </div>
   </section>
 

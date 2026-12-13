@@ -9,6 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .sky-example { margin: 8px 0; }
+    .sky-example a { display: block; cursor: zoom-in; border-radius: 16px; }
+    .sky-example img { background: transparent; border-radius: 0; }
+    .sky-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 3vw, 16px); }
+    .sky-example figcaption { padding: 0; color: var(--muted); }
+  </style>
 </head>
 <body>
 <main class="page">
@@ -32,7 +39,13 @@
     <div class="cs-text">
       <p>Skyframe — моя дизайн-система. Пока собираю самое простое, из чего потом буду делать кнопки, поля и целые экраны. Это и есть примитивы.</p>
       <p>Начал с цветов. В Figma собрал их в одну палитру и назвал её Atlas. Например, синий разложил по оттенкам от почти белого до тёмно-синего. Чем больше номер, тем темнее оттенок.</p>
+      <figure class="cs-figure sky-example">
+        <a href="images/skyframe-palette.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Синий в палитре Atlas от 50 до 950"><img src="images/skyframe-palette.png" width="1200" height="304" alt="Синий в палитре Atlas от 50 до 950" loading="lazy" decoding="async"></a>
+      </figure>
       <p>Стили текста показал на примере банковского приложения. Сумму «38 420 ₽» сделал крупной, а время операции — мелким. Для таких случаев сохранил готовые стили текста, чтобы каждый раз заново не подбирать размер и расстояние между строками.</p>
+      <figure class="cs-figure sky-example">
+        <a href="images/skyframe-type.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Четыре размера заголовков на примере банковского приложения"><img src="images/skyframe-type.png" width="1032" height="460" alt="Четыре размера заголовков на примере банковского приложения" loading="lazy" decoding="async"></a>
+      </figure>
     </div>
   </section>
 
@@ -42,6 +55,13 @@
       <p>Допустим, я нарисовал экран перевода и хочу посмотреть, как он будет выглядеть в тёмной теме. Можно вручную перекрасить фон, текст и иконки. А если таких экранов уже двадцать?</p>
       <p>Тут и пригодились переменные. В Figma они называются Variables. Переменная — это значение, которому я дал имя. Например, для основного текста у меня есть <code>content/primary</code>. В светлой теме она берёт из палитры тёмно-серый цвет, а в тёмной — почти белый.</p>
       <p>Привязываю к этой переменной сумму и имя получателя. Теперь переключаю тему у экрана, и обе надписи меняют цвет. Если захочу сделать основной текст чуть светлее, достаточно поменять цвет в одном месте.</p>
+      <figure class="cs-figure sky-example">
+        <div class="sky-pair">
+          <a href="images/skyframe-light.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Переводы в светлой теме"><img src="images/skyframe-light.png" width="390" height="844" alt="Переводы в светлой теме" loading="lazy" decoding="async"></a>
+          <a href="images/skyframe-dark.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Переводы в тёмной теме"><img src="images/skyframe-dark.png" width="390" height="844" alt="Переводы в тёмной теме" loading="lazy" decoding="async"></a>
+        </div>
+        <figcaption>Один и тот же экран в светлой и тёмной темах</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -51,6 +71,9 @@
       <p>Переменные я разделил на три группы. <b>Theme</b> отвечает за светлую и тёмную тему. В <b>Device</b> выбираю телефон, планшет или компьютер. В <b>Platform</b> — Android, Apple или Web.</p>
       <p>Возьмём тот же экран перевода. Оставляю в Device телефон и меняю в Platform Android на Apple. Ширина макета меняется с 360 до 375 пикселей, а минимальная высота — с 640 до 812. Это размеры, которые я выбрал для своих макетов.</p>
       <p>Если хочу посмотреть этот экран на планшете, меняю Device. Заодно меняется сетка, по которой я расставляю элементы. На телефоне у меня 4 колонки, на планшете в вертикальном положении — 8, а в горизонтальном — 12.</p>
+      <figure class="cs-figure sky-example">
+        <a href="images/skyframe-grid.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Сетки для телефона, планшета в двух ориентациях и компьютера"><img src="images/skyframe-grid.png" width="1568" height="1424" alt="Сетки для телефона, планшета в двух ориентациях и компьютера" loading="lazy" decoding="async"></a>
+      </figure>
       <p>Автоматически меняется только то, что я привязал к переменным. Как будут выглядеть сами кнопки и поля на разных платформах, ещё предстоит продумать.</p>
     </div>
   </section>

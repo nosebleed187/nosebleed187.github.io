@@ -96,7 +96,8 @@
   <section class="cs-block">
     <h2>типографика</h2>
     <div class="cs-text">
-      <p>У меня 14 текстовых стилей. В каждом к переменным привязаны название шрифта, его насыщенность, размер и высота строки. Покажу на самом крупном заголовке — <code>title/large title</code>.</p>
+      <p>У меня 14 текстовых стилей. В каждом к переменным привязаны название шрифта, его насыщенность, размер и высота строки.</p>
+      <p>Размер шрифта и высоту строки я считаю в шагах по 4 пикселя. Например, у самого крупного заголовка <code>title/large title</code> в таблице стоит 8 / 10. Это 8 шагов на размер шрифта и 10 на высоту строки.</p>
       <div class="variables">
         <table>
           <caption>device / typography</caption>
@@ -104,24 +105,24 @@
           <tbody>
           <tr><th scope="row">font/display</th><td>Onest</td></tr>
           <tr><th scope="row">font-weight/display/medium</th><td>500</td></tr>
-          <tr><th scope="row">font-size/550</th><td>32 px</td></tr>
-          <tr><th scope="row">line-height/text/550</th><td>40 px</td></tr>
+          <tr><th scope="row">font-size/8</th><td>32 px</td></tr>
+          <tr><th scope="row">line-height/text/10</th><td>40 px</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Получается Onest Medium, 32 пикселя с высотой строки 40. Межбуквенный интервал у заголовков я оставил в самом стиле — минус 2%.</p>
+      <p>Оба значения подтягиваются из <code>size-unit</code>. Получается Onest Medium, 32 пикселя с высотой строки 40. Межбуквенный интервал у заголовков я оставил в самом стиле — минус 2%.</p>
       <figure class="cs-figure sky-example">
-        <a href="images/skyframe-type.png" target="_blank" rel="noopener" aria-label="Открыть крупнее — Четыре стиля заголовков Skyframe"><img src="images/skyframe-type.png" width="1032" height="460" alt="Четыре размера заголовков на примере банковского приложения" loading="lazy" decoding="async"></a>
+        <a href="images/skyframe-type.png?v=units4" target="_blank" rel="noopener" aria-label="Открыть крупнее — Четыре стиля заголовков Skyframe"><img src="images/skyframe-type.png?v=units4" width="1032" height="460" alt="Размеры заголовков в шагах и пикселях — от 8 / 10 до 5 / 6" loading="lazy" decoding="async"></a>
       </figure>
       <p>Для заголовков и обычного текста я завёл отдельные переменные шрифта — <code>font/display</code> и <code>font/text</code>. Сейчас в обеих стоит Onest. Если решу попробовать другой шрифт в заголовках, поменяю только display. Все четыре заголовка обновятся вместе, основной текст останется в Onest.</p>
       <figure class="cs-figure sky-demo">
-        <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-typography.jpg" aria-label="Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.">
-          <source src="images/skyframe-typography.mp4" type="video/mp4">
-          <a href="images/skyframe-typography.mp4">Открыть видео</a>
+        <video autoplay muted loop playsinline disablepictureinpicture tabindex="0" role="button" aria-description="Нажмите, чтобы приостановить или продолжить видео" preload="none" width="1280" height="864" poster="images/skyframe-typography.jpg?v=units4" aria-label="Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.">
+          <source src="images/skyframe-typography.mp4?v=units4" type="video/mp4">
+          <a href="images/skyframe-typography.mp4?v=units4">Открыть видео</a>
         </video>
         <figcaption>Шрифт и насыщенность меняются у обоих заголовков. Размер и высота строки — только у крупного.</figcaption>
       </figure>
-      <p>Размер и высоту строки тоже разделил. Например, у <code>subheadline</code> и <code>footnote</code> один размер — 14 пикселей. Оба стиля ссылаются на <code>font-size/250</code>. А вот высота строки у подзаголовка 20 пикселей, у сноски — 16. Для сноски я завёл отдельную переменную <code>line-height/compact/250</code>, чтобы сделать подпись плотнее и не задеть остальные стили.</p>
+      <p>Для 14 и 18 пикселей добавил полушаги — 3½ и 4½. У <code>subheadline</code> и <code>footnote</code> один размер — 14 пикселей. Оба стиля ссылаются на <code>font-size/3½</code>. Высоту строки задаю отдельно. У подзаголовка это <code>line-height/text/5</code> (20 px), у сноски — <code>line-height/compact/4</code> (16 px). Так я могу сделать сноску плотнее и не менять подзаголовок.</p>
     </div>
   </section>
 
